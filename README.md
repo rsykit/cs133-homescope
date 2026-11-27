@@ -1,54 +1,145 @@
-# HomeScope: A Data-Driven House Price Prediction Tool
+# HomeScope: House Price Explorer and Estimator
 
-## Authors
+**Team:** Kristy Chan and Bhoomika Gupta
 
-- **Author 1:** Kristy Chan
-- **Author 2:** Bhoomika Gupta
+HomeScope is our CS133 final project using King County, Washington home sales from May 2014 to May 2015. The goal is to make the housing data easier to explore and to see how features such as location, living area, grade, waterfront access, and renovation relate to sale price.
 
-## Project Description
-HomeScope is an interactive house price analysis and prediction project based on property sales in King County, Washington, from May 2014 to May 2015. We will combine property characteristics with Census neighborhood information, Washington housing market data, and nearby high school graduation rates. The project will explore which property and neighborhood features are associated with higher sale prices. We will compare statistical and machine learning models to predict home prices and evaluate how accurately they perform across different neighborhoods. The final interface will help users explore housing patterns, estimate a potential sale price, and understand the limitations and fairness concerns of housing price prediction.
+The project includes a reproducible cleaning pipeline, statistical analysis, and an interactive Streamlit dashboard with a price estimator.
 
-## Project Outline and Plan
-Collect four public datasets: King County house sales, Census ZIP code data, the Washington housing price index, and high school graduation rates
-Clean the data, document every cleaning decision, and join the datasets
-Run descriptive statistics, correlation analysis, ANOVA, and Welch's t test
-Train and compare linear regression, random forest, and gradient boosting models
-Build an interactive web page with a price estimator, a map, and charts
-Compare prediction errors across neighborhood income groups and report limitations
+## Bhoomika's project components
 
-## Interface Plan
-The interface will be an interactive web page called HouseScope. Users will be able to enter or adjust property information such as ZIP code, living area, bedrooms, bathrooms, building grade, and year built. The interface will display an estimated sale price, the nearest high school and its graduation rate, and how the same house would be priced in other ZIP codes. It will also include an interactive map showing property prices and nearby school graduation rate data. Additional charts will show which features matter most to the model, model performance, price differences across neighborhoods, and prediction errors across income groups.
+For the final project, Bhoomika worked on these three rubric components:
 
-## Data Collection and Storage Plan
-We will collect and organize the project data from public sources. The main property sales data will come from the King County house sales dataset. Census based ZIP code information will provide population density and median household income. Washington housing market data will provide a monthly state housing price index, and King County public school data will provide high school graduation rates for the class of 2015 and school locations. The datasets will be cleaned and joined using ZIP codes, sale months, and geographic coordinates, then stored as CSV files in the data folder. Raw data files will remain separate from cleaned and merged data so that the analysis can be reproduced.
+1. **Data Preparation** - cleaning the raw housing data, checking data quality, documenting cleaning choices, and creating analysis-ready features.
+2. **Statistical Analysis** - descriptive statistics and multiple statistical tests to study price differences and relationships.
+3. **Interactive Dashboard** - a Streamlit app for exploring sales, comparing ZIP codes, and estimating a home's historical sale price.
 
-## Data Analysis and Visualization Plan
+## Dataset
 
-We will analyze the relationship between property features, neighborhood characteristics, school graduation rates, and sale prices. The analysis will include descriptive statistics, correlation analysis, a comparison of prices across ZIP codes and school graduation rate groups, and statistical tests such as ANOVA and Welch's t test.
+The project uses the King County house sales dataset. The raw file contains 21,613 sales and 21 original columns. We keep the original file in `data/raw/` and generate the cleaned version in `data/clean/`.
 
-We will train and compare linear regression, random forest, and gradient boosting models to predict the log of sale price. Model performance will be evaluated using R squared, mean absolute error, and root mean squared error on held-out test data.
+The cleaning pipeline produces 21,596 usable sales. Important choices include:
 
-Visualizations will include a price map, actual versus predicted prices, feature importance, price distributions by neighborhood, and prediction error by income group.
+- removing records with 0 bedrooms or 0 bathrooms;
+- removing the known 33-bedroom / 1,620 sq ft record instead of guessing its correct value;
+- keeping repeat sales because they are separate transactions, but flagging them;
+- treating `yr_renovated = 0` as "never renovated";
+- keeping legitimate expensive homes and flagging price outliers instead of deleting them;
+- creating useful fields such as house age, price per square foot, season, grade band, city, and region.
 
-## Repository Structure
+A full explanation is generated in `reports/data_cleaning_report.md`.
+
+## Statistical analysis
+
+The analysis asks questions that are useful for understanding the dashboard and estimator, including:
+
+- Which housing features have the strongest relationship with price?
+- Are prices different across King County regions?
+- How different are waterfront, renovated, and basement homes from other homes?
+- Is housing grade distributed differently across regions?
+- Does season have a meaningful relationship with sale price?
+- Which effects remain after controlling for other housing characteristics?
+
+Methods include descriptive statistics, Pearson/Spearman correlations, Welch's ANOVA, Welch's t-tests, a chi-square test, and multiple linear regression. Assumption checks and effect sizes are included where appropriate.
+
+The generated write-up is in `reports/statistical_analysis.md` and supporting tables are in `reports/tables/`.
+
+## Interactive dashboard
+
+The Streamlit dashboard has five sections:
+
+- **Overview:** summary metrics, map, monthly trend, and ZIP-level price summaries.
+- **Explore:** interactive charts and filters for exploring the cleaned sales data.
+- **Price estimator:** estimates a 2014-2015 sale price from user-selected home characteristics and shows similar real sales.
+- **Compare ZIP codes:** compares selected ZIP codes side by side.
+- **About & limitations:** explains the dataset, estimator accuracy, and important limitations.
+
+The estimator is meant for this class project and historical exploration. It is not a current home appraisal.
+
+## Folder structure
 
 ```text
-cs133-house-prices/
+cs133-homescope/
 ├── data/
-│   ├── raw/              # Original data
-│   ├── clean/            # Cleaned data
-│   └── merged/           # Final joined data
-├── src/                  # Scripts
-├── notebooks/            # Analysis notebooks
-├── dashboard/            # Web app
-├── figures/              # Charts
-├── README.md             # Project plan
-├── requirements.txt      # Python packages
-├── LICENSE               # MIT License
-└── .gitignore            # Ignored files
+│   ├── raw/kc_house_data.csv
+│   ├── clean/kc_house_clean.csv
+│   └── merged/
+├── dashboard/
+│   ├── app.py
+│   └── model.json
+├── figures/stats/
+├── notebooks/
+├── reports/
+│   ├── data_cleaning_report.md
+│   ├── statistical_analysis.md
+│   └── tables/
+├── src/
+│   ├── clean_data.py
+│   └── statistical_analysis.py
+├── tests/test_clean_data.py
+├── run_project.py
+├── requirements.txt
+└── README.md
 ```
 
-## Responsible Use and Limitations
+## How to run in VS Code
 
+Open the project folder in VS Code and open a terminal in the repository root.
 
-The model estimates patterns in historical sale data and should not be treated as a professional appraisal. The nearest high school is used as a proxy for school context and may not be the school assigned to a property. Neighborhood income and school graduation rates can also reflect historical inequality, so model predictions may reproduce existing housing disparities. The project will report these limitations and compare prediction errors across neighborhood income groups.
+### 1. Create a virtual environment (recommended)
+
+Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+macOS/Linux:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 2. Install packages
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Rebuild and check the project
+
+```bash
+python run_project.py
+```
+
+This cleans the raw data, regenerates the statistical analysis/model, and runs the data tests. A successful run ends with `8 passed`.
+
+You can also run the steps separately:
+
+```bash
+python src/clean_data.py
+python src/statistical_analysis.py
+python -m pytest -q
+```
+
+### 4. Start the dashboard
+
+```bash
+streamlit run dashboard/app.py
+```
+
+Streamlit will print a local address (usually `http://localhost:8501`). Open that address in your browser. The map background requires an internet connection.
+
+## A few results from our analysis
+
+- Grade and living area have the strongest simple relationships with sale price.
+- Raw Eastside prices are about 35% higher than Seattle prices, but after controlling for size, grade, and other home features, the estimated difference is much smaller (about 3%).
+- Waterfront homes have a very large raw price difference. After controlling for other housing characteristics, the model still estimates a substantial waterfront premium.
+- Season is statistically significant, but its effect is very small in practice.
+- The dashboard estimator has a held-out log-price R² of about 0.88 and a median absolute percentage error of about 10%. This is useful for a class exploration tool, not a professional appraisal.
+
+## Limitations
+
+The data is historical (2014-2015), so the estimator should not be used as a current market valuation. Price relationships are associations and should not automatically be interpreted as causal effects. Location variables can also capture many neighborhood differences that are not directly represented in this dataset. These limitations should be kept in mind when interpreting both the statistical results and dashboard predictions.
