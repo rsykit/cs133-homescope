@@ -1,0 +1,93 @@
+[
+  {
+    "step": "Load raw data",
+    "decision": "Read 21,613 rows x 21 columns; `id` and `zipcode` read as text",
+    "rationale": "Identifiers should not be treated as numbers",
+    "affected": 0,
+    "rows_after": 21613
+  },
+  {
+    "step": "Parse dates",
+    "decision": "Converted `date` from '20141013T000000' strings to real dates",
+    "rationale": "Needed for sale month/season and house-age features",
+    "affected": 21613,
+    "rows_after": 21613
+  },
+  {
+    "step": "Remove exact duplicate rows",
+    "decision": "Dropped rows identical in every column",
+    "rationale": "A copy of the same record would double-count a sale",
+    "affected": 0,
+    "rows_after": 21613
+  },
+  {
+    "step": "Flag repeat sales",
+    "decision": "Kept houses sold more than once in the year, added `sale_count` and `is_repeat_sale`",
+    "rationale": "They are genuine separate transactions (different dates and usually prices), so dropping them would lose real data; the flag lets later analysis account for non-independence",
+    "affected": 353,
+    "rows_after": 21613
+  },
+  {
+    "step": "Check explicit missing values",
+    "decision": "No NaN/blank cells found; no imputation needed",
+    "rationale": "Missing data in this file is hidden as zeros instead (next steps)",
+    "affected": 0,
+    "rows_after": 21613
+  },
+  {
+    "step": "Remove homes with 0 bedrooms or 0 bathrooms",
+    "decision": "Dropped these rows",
+    "rationale": "A sold single-family home with no bedroom or bathroom is a recording gap, not a real value. Too few rows to justify imputation",
+    "affected": 16,
+    "rows_after": 21597
+  },
+  {
+    "step": "Remove implausible bedroom counts",
+    "decision": "Dropped rows with < 150 sq ft of living area per bedroom",
+    "rationale": "Includes the 33-bedroom / 1,620 sq ft record, almost certainly a typo for 3. We drop instead of guessing the true value",
+    "affected": 1,
+    "rows_after": 21596
+  },
+  {
+    "step": "Recode yr_renovated",
+    "decision": "0 -> missing (NaN) and new boolean `was_renovated`",
+    "rationale": "Year 0 is a placeholder; averaging it would be meaningless",
+    "affected": 20682,
+    "rows_after": 21596
+  },
+  {
+    "step": "Consistency checks",
+    "decision": "Verified sqft_above + sqft_basement = sqft_living and renovation year >= build year; removed violations",
+    "rationale": "Internal contradictions signal data-entry errors",
+    "affected": 0,
+    "rows_after": 21596
+  },
+  {
+    "step": "Pre-construction sales",
+    "decision": "Kept homes sold the year before they were finished; their age is set to 0",
+    "rationale": "Normal for new construction sold off-plan, not an error",
+    "affected": 12,
+    "rows_after": 21596
+  },
+  {
+    "step": "Coordinate check",
+    "decision": "Dropped points outside King County's bounding box",
+    "rationale": "Bad coordinates would put houses in the wrong place on the map",
+    "affected": 0,
+    "rows_after": 21596
+  },
+  {
+    "step": "Flag price outliers",
+    "decision": "Flagged sales outside 1.5 x IQR of log(price) as `price_outlier`, but kept them",
+    "rationale": "Luxury and waterfront homes are real sales. Flagging lets analyses run with and without them",
+    "affected": 332,
+    "rows_after": 21596
+  },
+  {
+    "step": "Feature engineering",
+    "decision": "Added log price, price per sq ft, age, years since update, sale month/season, basement flag, grade band, city and region",
+    "rationale": "See data dictionary in reports/data_cleaning_report.md",
+    "affected": 21596,
+    "rows_after": 21596
+  }
+]
