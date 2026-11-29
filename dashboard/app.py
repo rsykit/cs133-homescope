@@ -492,3 +492,32 @@ adjustment for each ZIP code. It was tested on 20% of homes it had never seen:
   model does not explain *why* the gaps exist.
 - Grade, condition and view are assessor ratings and can be subjective.
 """)
+    st.subheader("Bias & ethics findings")
+    st.markdown("""
+- **Only King County, only May 2014 - May 2015.** The patterns describe one market in one
+  year. The model also has no sale-date term, so it ignores price changes within that year.
+- **Location matters a lot.** With every other feature the same, the ZIP adjustment alone
+  changes the estimate by about **3.9x** between the lowest (98023 Federal Way) and
+  highest (98039 Medina) ZIP. ZIP code also reflects income, wealth and the history of
+  segregation, so it can act as a proxy for things the model never uses directly.
+- **Errors are not even.** Seattle has the largest errors (12.5% median error; 28% of homes
+  off by more than 20%), and some single ZIPs such as 98118 are off by over 20% for a
+  typical home.
+- **Cheap homes are over-estimated and expensive homes under-estimated.** In property-tax
+  assessment, this pattern is called *regressive*: owners of cheaper homes are valued too high.
+- **Use it as an educational estimate only**, not for lending, insurance, tax or sale decisions.
+
+Full discussion: `reports/bias_ethics.md`.
+""")
+    band_path = ROOT / "reports" / "tables" / "estimator_bias_by_price_band.csv"
+    if band_path.exists():
+        band = pd.read_csv(band_path)
+        st.markdown("**Estimator error by actual sale price (held-out test homes)**")
+        st.dataframe(pd.DataFrame({
+            "Sale price group": band["price_band"],
+            "Test homes": band["n"],
+            "Median % error": band["median_ape"].map("{:.1%}".format),
+            "Typical direction": band["median_signed"].map(
+                lambda s: f"over-estimates by {s:.1%}" if s > 0 else f"under-estimates by {-s:.1%}"),
+            "Off by > 20%": band["share_over_20"].map("{:.0%}".format),
+        }), hide_index=True, width="stretch")

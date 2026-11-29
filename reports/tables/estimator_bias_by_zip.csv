@@ -1,0 +1,71 @@
+zipcode,n,median_ape,median_signed,share_over_20,city,region
+98118,106,0.2341,0.0795,0.5755,Seattle,Seattle
+98112,68,0.2013,-0.0168,0.5,Seattle,Seattle
+98024,12,0.1829,0.0721,0.5,Fall City,Rural / East County
+98148,12,0.1742,-0.0072,0.4167,Burien,South King
+98027,70,0.1735,-0.0028,0.4,Issaquah,Eastside
+98102,22,0.1681,0.0749,0.4091,Seattle,Seattle
+98168,70,0.1578,-0.0319,0.3571,Tukwila,South King
+98178,42,0.1538,0.0519,0.3333,Seattle (Skyway),Seattle
+98010,20,0.1518,0.0506,0.4,Black Diamond,Rural / East County
+98122,57,0.1515,0.0201,0.386,Seattle,Seattle
+98106,72,0.1509,-0.0572,0.3056,Seattle,Seattle
+98004,60,0.1498,0.042,0.3667,Bellevue,Eastside
+98033,82,0.1434,0.0327,0.3049,Kirkland,Eastside
+98166,60,0.14,0.024,0.35,Burien,South King
+98109,24,0.1348,-0.0382,0.25,Seattle,Seattle
+98103,106,0.1347,0.0179,0.3396,Seattle,Seattle
+98126,84,0.1343,-0.0376,0.2976,Seattle,Seattle
+98014,22,0.1313,-0.0271,0.2727,Carnation,Rural / East County
+98108,49,0.1305,-0.0182,0.2449,Seattle,Seattle
+98146,58,0.1248,0.0286,0.3276,Burien,South King
+98133,105,0.1247,-0.0261,0.2,Seattle,Seattle
+98177,48,0.1211,0.0172,0.2917,Shoreline,North King
+98198,51,0.1184,-0.0094,0.3529,Des Moines,South King
+98056,87,0.1182,-0.011,0.2874,Renton,South King
+98155,99,0.1164,-0.0068,0.1919,Shoreline,North King
+98070,17,0.1148,-0.0407,0.2941,Vashon,Rural / East County
+98045,43,0.1136,-0.004,0.3721,North Bend,Rural / East County
+98006,99,0.1134,0.025,0.1717,Bellevue,Eastside
+98199,68,0.1131,-0.0376,0.2206,Seattle,Seattle
+98144,63,0.1108,0.0462,0.2381,Seattle,Seattle
+98039,11,0.1094,-0.0462,0.2727,Medina,Eastside
+98136,56,0.1081,-0.0285,0.1607,Seattle,Seattle
+98105,36,0.1077,0.0302,0.0833,Seattle,Seattle
+98053,75,0.1039,0.0103,0.16,Redmond,Eastside
+98055,43,0.1016,0.0331,0.2093,Renton,South King
+98002,41,0.1013,-0.0322,0.0976,Auburn,South King
+98059,96,0.1011,0.0226,0.2292,Renton,South King
+98001,67,0.0996,0.0056,0.2388,Auburn,South King
+98040,66,0.0993,0.0025,0.1667,Mercer Island,Eastside
+98119,34,0.0992,-0.0068,0.2941,Seattle,Seattle
+98092,74,0.0977,-0.0363,0.2027,Auburn,South King
+98107,54,0.0968,0.0012,0.1667,Seattle,Seattle
+98032,20,0.0936,0.008,0.25,Kent,South King
+98075,78,0.0931,0.0301,0.141,Sammamish,Eastside
+98008,55,0.0912,-0.0007,0.1455,Bellevue,Eastside
+98125,78,0.0902,0.0309,0.2179,Seattle,Seattle
+98117,110,0.0889,-0.015,0.1909,Seattle,Seattle
+98115,115,0.0887,0.0061,0.2261,Seattle,Seattle
+98116,62,0.0877,0.033,0.129,Seattle,Seattle
+98022,50,0.0877,-0.0183,0.24,Enumclaw,Rural / East County
+98011,44,0.0877,-0.0042,0.0682,Bothell,North King
+98188,26,0.0869,-0.0205,0.1154,SeaTac,South King
+98052,110,0.0861,0.017,0.1273,Redmond,Eastside
+98005,37,0.0849,0.0535,0.1622,Bellevue,Eastside
+98072,64,0.0842,0.0272,0.1094,Woodinville,North King
+98019,37,0.0815,-0.0094,0.1081,Duvall,Rural / East County
+98029,54,0.0812,0.0467,0.0556,Issaquah,Eastside
+98034,94,0.0794,0.0172,0.117,Kirkland,Eastside
+98028,49,0.0785,-0.0054,0.1837,Kenmore,North King
+98007,36,0.0781,0.0132,0.0833,Bellevue,Eastside
+98074,94,0.0776,-0.0067,0.1277,Sammamish,Eastside
+98023,100,0.0748,0.0325,0.18,Federal Way,South King
+98038,116,0.0738,-0.0066,0.1121,Maple Valley,South King
+98003,51,0.0675,-0.0177,0.0784,Federal Way,South King
+98058,75,0.065,0.0254,0.1467,Renton,South King
+98077,44,0.0625,0.0128,0.1136,Woodinville,North King
+98031,64,0.0585,0.0075,0.0938,Kent,South King
+98042,107,0.0573,-0.008,0.1589,Kent,South King
+98065,62,0.0534,0.0109,0.0968,Snoqualmie,Rural / East County
+98030,50,0.0521,-0.0092,0.16,Kent,South King

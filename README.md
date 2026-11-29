@@ -17,6 +17,7 @@ For the final project, Bhoomika worked on these three rubric components:
 ## Kristy's project components
 
 1. **Static Visualization** - four presentation figures of price by region, price vs. living area, median price by ZIP code, and the overall price distribution (`src/static_visualizations.py`, explained in `reports/static_visualizations.md`).
+2. **Bias / Ethics** - data and model limitations, location and fairness concerns, and how estimator error differs by region, ZIP code, price level and grade (`src/bias_ethics_analysis.py`, discussed in `reports/bias_ethics.md` and summarized in the dashboard's About tab).
 
 ## Dataset
 
@@ -79,11 +80,13 @@ cs133-homescope/
 │   └── stats/
 ├── notebooks/
 ├── reports/
+│   ├── bias_ethics.md
 │   ├── data_cleaning_report.md
 │   ├── statistical_analysis.md
 │   ├── static_visualizations.md
 │   └── tables/
 ├── src/
+│   ├── bias_ethics_analysis.py
 │   ├── clean_data.py
 │   ├── statistical_analysis.py
 │   └── static_visualizations.py
@@ -125,7 +128,7 @@ pip install -r requirements.txt
 python run_project.py
 ```
 
-This cleans the raw data, regenerates the statistical analysis/model, rebuilds the static figures, and runs the data tests. A successful run ends with `8 passed`.
+This cleans the raw data, regenerates the statistical analysis/model, rebuilds the static figures, checks the estimator for bias, and runs the data tests. A successful run ends with `8 passed`.
 
 You can also run the steps separately:
 
@@ -133,6 +136,7 @@ You can also run the steps separately:
 python src/clean_data.py
 python src/statistical_analysis.py
 python src/static_visualizations.py
+python src/bias_ethics_analysis.py
 python -m pytest -q
 ```
 
@@ -154,4 +158,4 @@ Streamlit will print a local address (usually `http://localhost:8501`). Open tha
 
 ## Limitations
 
-The data is historical (2014-2015), so the estimator should not be used as a current market valuation. Price relationships are associations and should not automatically be interpreted as causal effects. Location variables can also capture many neighborhood differences that are not directly represented in this dataset. These limitations should be kept in mind when interpreting both the statistical results and dashboard predictions.
+The data is historical (2014-2015), so the estimator should not be used as a current market valuation. Price relationships are associations and should not automatically be interpreted as causal effects. Location variables can also capture many neighborhood differences that are not directly represented in this dataset. These limitations should be kept in mind when interpreting both the statistical results and dashboard predictions. The estimator is also less accurate in Seattle and for the cheapest and most expensive homes. See `reports/bias_ethics.md` for the full bias and ethics analysis.

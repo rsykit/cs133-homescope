@@ -1,0 +1,5 @@
+grade_band,n,median_ape,median_signed,share_over_20
+Below average (1-6),470,0.1504,-0.0473,0.3617
+Average (7-8),2969,0.0971,0.0117,0.2092
+Good (9-10),767,0.0943,0.0094,0.1747
+Luxury (11-13),105,0.1473,0.0227,0.381
