@@ -14,6 +14,10 @@ For the final project, Bhoomika worked on these three rubric components:
 2. **Statistical Analysis** - descriptive statistics and multiple statistical tests to study price differences and relationships.
 3. **Interactive Dashboard** - a Streamlit app for exploring sales, comparing ZIP codes, and estimating a home's historical sale price.
 
+## Kristy's project components
+
+1. **Static Visualization** - four presentation figures of price by region, price vs. living area, median price by ZIP code, and the overall price distribution (`src/static_visualizations.py`, explained in `reports/static_visualizations.md`).
+
 ## Dataset
 
 The project uses the King County house sales dataset. The raw file contains 21,613 sales and 21 original columns. We keep the original file in `data/raw/` and generate the cleaned version in `data/clean/`.
@@ -67,15 +71,22 @@ cs133-homescope/
 ├── dashboard/
 │   ├── app.py
 │   └── model.json
-├── figures/stats/
+├── figures/
+│   ├── price_by_region.png
+│   ├── price_vs_living_area.png
+│   ├── median_price_by_zip.png
+│   ├── price_distribution.png
+│   └── stats/
 ├── notebooks/
 ├── reports/
 │   ├── data_cleaning_report.md
 │   ├── statistical_analysis.md
+│   ├── static_visualizations.md
 │   └── tables/
 ├── src/
 │   ├── clean_data.py
-│   └── statistical_analysis.py
+│   ├── statistical_analysis.py
+│   └── static_visualizations.py
 ├── tests/test_clean_data.py
 ├── run_project.py
 ├── requirements.txt
@@ -114,13 +125,14 @@ pip install -r requirements.txt
 python run_project.py
 ```
 
-This cleans the raw data, regenerates the statistical analysis/model, and runs the data tests. A successful run ends with `8 passed`.
+This cleans the raw data, regenerates the statistical analysis/model, rebuilds the static figures, and runs the data tests. A successful run ends with `8 passed`.
 
 You can also run the steps separately:
 
 ```bash
 python src/clean_data.py
 python src/statistical_analysis.py
+python src/static_visualizations.py
 python -m pytest -q
 ```
 

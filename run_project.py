@@ -1,4 +1,4 @@
-"""Run the HomeScope data preparation and statistical analysis from the repo root."""
+"""Run the HomeScope data preparation, statistical analysis and figures from the repo root."""
 
 import subprocess
 import sys
@@ -6,6 +6,7 @@ import sys
 steps = [
     ("Cleaning the housing data", [sys.executable, "src/clean_data.py"]),
     ("Running the statistical analysis", [sys.executable, "src/statistical_analysis.py"]),
+    ("Building the static visualizations", [sys.executable, "src/static_visualizations.py"]),
     ("Running data checks", [sys.executable, "-m", "pytest", "-q"]),
 ]
 
