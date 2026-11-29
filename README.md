@@ -79,6 +79,7 @@ cs133-homescope/
 │   ├── price_distribution.png
 │   └── stats/
 ├── notebooks/
+│   └── homescope.ipynb
 ├── reports/
 │   ├── bias_ethics.md
 │   ├── data_cleaning_report.md
@@ -139,6 +140,10 @@ python src/static_visualizations.py
 python src/bias_ethics_analysis.py
 python -m pytest -q
 ```
+
+### Optional: run everything in a notebook
+
+`notebooks/homescope.ipynb` runs the same steps as `run_project.py` (cleaning, statistical analysis, static figures, bias checks, and tests) one section at a time, with the tables and figures shown inline. It calls the functions in `src/`, so it always matches the scripts. It is saved with its outputs, so you can read it on GitHub without running it. To run it yourself, open it in VS Code, select the `.venv` interpreter as the kernel, and choose **Run All**.
 
 ### 4. Start the dashboard
 

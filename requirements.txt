@@ -7,3 +7,4 @@ plotly>=5.24
 streamlit>=1.50
 
 pytest>=8.0
+ipykernel>=6.0  # to run notebooks/homescope.ipynb
