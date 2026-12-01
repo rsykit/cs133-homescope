@@ -16,12 +16,12 @@ For the final project, Bhoomika worked on these three rubric components:
 
 ## Kristy's project components
 
-1. **Static Visualization** - four presentation figures of price by region, price vs. living area, median price by ZIP code, and the overall price distribution (`src/static_visualizations.py`, explained in `reports/static_visualizations.md`).
+1. **Static Visualization** - five presentation figures of price by region, price vs. living area, median price by ZIP code, price by construction grade, and the overall price distribution (`src/static_visualizations.py`). `reports/static_visualizations.md` explains each design choice and includes an accessibility check and a critique of what could be misleading in the charts.
 2. **Bias / Ethics** - data and model limitations, location and fairness concerns, and how estimator error differs by region, ZIP code, price level and grade (`src/bias_ethics_analysis.py`, discussed in `reports/bias_ethics.md` and summarized in the dashboard's About tab).
 
 ## Dataset
 
-The project uses the King County house sales dataset. The raw file contains 21,613 sales and 21 original columns. We keep the original file in `data/raw/` and generate the cleaned version in `data/clean/`.
+The project uses the King County house sales dataset ([Kaggle: harlfoxem/housesalesprediction](https://www.kaggle.com/datasets/harlfoxem/housesalesprediction)). The raw file contains 21,613 sales and 21 original columns. We keep the original file in `data/raw/` and generate the cleaned version in `data/clean/`.
 
 The cleaning pipeline produces 21,596 usable sales. Important choices include:
 
@@ -77,14 +77,17 @@ cs133-homescope/
 │   ├── price_vs_living_area.png
 │   ├── median_price_by_zip.png
 │   ├── price_distribution.png
+│   ├── price_by_grade.png
 │   └── stats/
 ├── notebooks/
 │   └── homescope.ipynb
 ├── reports/
 │   ├── bias_ethics.md
+│   ├── final_report.md
 │   ├── data_cleaning_report.md
 │   ├── statistical_analysis.md
 │   ├── static_visualizations.md
+│   ├── interactive_dashboard.md
 │   └── tables/
 ├── src/
 │   ├── bias_ethics_analysis.py
@@ -97,9 +100,9 @@ cs133-homescope/
 └── README.md
 ```
 
-## How to run in VS Code
+## How to run
 
-Open the project folder in VS Code and open a terminal in the repository root.
+Open a terminal in the repository root (the folder that contains this README).
 
 ### 1. Create a virtual environment (recommended)
 
@@ -143,7 +146,12 @@ python -m pytest -q
 
 ### Optional: run everything in a notebook
 
-`notebooks/homescope.ipynb` runs the same steps as `run_project.py` (cleaning, statistical analysis, static figures, bias checks, and tests) one section at a time, with the tables and figures shown inline. It calls the functions in `src/`, so it always matches the scripts. It is saved with its outputs, so you can read it on GitHub without running it. To run it yourself, open it in VS Code, select the `.venv` interpreter as the kernel, and choose **Run All**.
+`notebooks/homescope.ipynb` runs the same steps as `run_project.py` (cleaning, statistical analysis, static figures, bias checks, and tests) one section at a time, with the tables and figures shown inline. It calls the functions in `src/`, so it always matches the scripts. It is saved with its outputs, so you can read it on GitHub without running it. To run it yourself, open it in any notebook editor, select the `.venv` Python as the kernel, and run all cells. If you don't have one, install Jupyter into the virtual environment and start it:
+
+```bash
+pip install notebook
+jupyter notebook notebooks/homescope.ipynb
+```
 
 ### 4. Start the dashboard
 
@@ -151,7 +159,7 @@ python -m pytest -q
 streamlit run dashboard/app.py
 ```
 
-Streamlit will print a local address (usually `http://localhost:8501`). Open that address in your browser. The map background requires an internet connection.
+Streamlit will print a local address (usually `http://localhost:8501`). Open that address in your browser. The map is drawn from latitude/longitude directly, so the dashboard works offline. `reports/interactive_dashboard.md` describes each tab and what the interaction adds to the analysis.
 
 ## A few results from our analysis
 
